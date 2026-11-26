@@ -39,23 +39,60 @@ const steps = [
 <main id="service-page" class="section top service-page">
   <div class="padding-global">
     <div class="container-medium">
-      <ServiceHero item={item} category={category} price={price} />
-
-      <ServiceTrust items={trustItems} />
-
-      <ServiceDescription text={item.text} />
-
-      <div class="service-combined">
-        <ServiceBenefits />
-        <ServiceReviews />
+      <div class="reveal reveal-1">
+        <ServiceHero item={item} category={category} price={price} />
       </div>
 
-      <ServiceSteps steps={steps} />
+      <div class="reveal reveal-2">
+        <ServiceTrust items={trustItems} />
+      </div>
 
-      <ServiceFAQ price={price} />
+      <div class="reveal reveal-3">
+        <ServiceDescription text={item.text} />
+      </div>
 
-      <ServiceFinal />
+      <div class="reveal reveal-4">
+        <div class="service-combined">
+          <ServiceBenefits />
+          <ServiceReviews />
+        </div>
+      </div>
+
+      <div class="reveal reveal-5">
+        <ServiceSteps steps={steps} />
+      </div>
+
+      <div class="reveal reveal-6">
+        <ServiceFAQ price={price} />
+      </div>
+
+      <div class="reveal reveal-7">
+        <ServiceFinal />
+      </div>
     </div>
   </div>
 
 </main>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const observerOptions = {
+      root: null,
+      rootMargin: "0px 0px -10% 0px",
+      threshold: 0.15,
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll(".reveal").forEach((el) => {
+      observer.observe(el);
+    });
+  });
+</script>
