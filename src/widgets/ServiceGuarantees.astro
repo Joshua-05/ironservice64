@@ -1,0 +1,176 @@
+---
+interface Props {}
+
+const g1 = {
+  icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"></path></svg>',
+  label: "Гарантия 12 месяцев",
+  text: "На все выполненные работы и установленные запчасти"
+};
+
+const g2 = {
+  icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>',
+  label: "Оригинальные запчасти",
+  text: "Только сертифицированные комплектующие с сертификатами качества"
+};
+
+const g3 = {
+  icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>',
+  label: "Бесплатный выезд",
+  text: "Диагностика не оплачивается при согласии на ремонт"
+};
+
+const g4 = {
+  icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>',
+  label: "Быстрые сроки",
+  text: "Большинство поломок устраняем за один визит мастера"
+};
+---
+
+<div class="service-guarantees">
+  <div class="section-tittle center service-guarantees-title-block">
+    <div class="text-content left service-guarantees-text-block">
+      <h2 class="heading-style-h1 left service-guarantees-h2">Гарантии IronService</h2>
+    </div>
+  </div>
+  <div class="service-guarantees-grid">
+    <div class="service-guarantee-card">
+      <div class="service-guarantee-icon" set:html={g1.icon}></div>
+      <div class="service-guarantee-content">
+        <div class="service-guarantee-title">{g1.label}</div>
+        <div class="service-guarantee-text">{g1.text}</div>
+      </div>
+    </div>
+    <div class="service-guarantee-card">
+      <div class="service-guarantee-icon" set:html={g2.icon}></div>
+      <div class="service-guarantee-content">
+        <div class="service-guarantee-title">{g2.label}</div>
+        <div class="service-guarantee-text">{g2.text}</div>
+      </div>
+    </div>
+    <div class="service-guarantee-card">
+      <div class="service-guarantee-icon" set:html={g3.icon}></div>
+      <div class="service-guarantee-content">
+        <div class="service-guarantee-title">{g3.label}</div>
+        <div class="service-guarantee-text">{g3.text}</div>
+      </div>
+    </div>
+    <div class="service-guarantee-card">
+      <div class="service-guarantee-icon" set:html={g4.icon}></div>
+      <div class="service-guarantee-content">
+        <div class="service-guarantee-title">{g4.label}</div>
+        <div class="service-guarantee-text">{g4.text}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .service-guarantees {
+    margin: 60px 0;
+  }
+
+  .service-guarantees-title-block {
+    margin-bottom: 40px;
+  }
+
+  .service-guarantees-h2 {
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .service-guarantees-text-block {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .service-guarantees-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .service-guarantee-card {
+    position: relative;
+    flex: 0 0 calc(33.333% - 13.33px);
+    max-width: calc(33.333% - 13.33px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 40px 20px 28px 20px;
+    border-radius: 16px;
+    border: 1px solid var(--_color-guide---global-style--outline);
+    background: var(--_color-guide---neutral--white);
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  .service-guarantee-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+    border-color: var(--_color-guide---global-style--button);
+  }
+
+  .service-guarantee-icon {
+    position: absolute;
+    top: -12px;
+    left: 5%;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--_color-guide---global-style--button);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    z-index: 2;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .service-guarantee-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .service-guarantee-title {
+    font-weight: 700;
+    font-size: 17px;
+    margin: 0;
+    min-width: 0;
+    color: var(--_color-guide---global-style--content);
+    text-align: center;
+  }
+
+  .service-guarantee-text {
+    font-size: 14px;
+    color: var(--_color-guide---global-style--content);
+    opacity: 0.8;
+    line-height: 1.5;
+    margin: 0;
+    min-width: 0;
+    text-align: center;
+  }
+
+  @media (max-width: 768px) {
+    .service-guarantee-card {
+      flex: 0 0 100%;
+      max-width: 100%;
+      padding: 32px 20px 28px 20px;
+    }
+
+    .service-guarantee-icon {
+      width: 40px;
+      height: 40px;
+      top: -10px;
+    }
+  }
+</style>

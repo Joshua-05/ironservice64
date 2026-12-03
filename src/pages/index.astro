@@ -13,6 +13,12 @@ import Testimonials from "../components/Testimonials/index.astro";
 import Slider from "../widgets/Slider.astro";
 import Advantages from "../widgets/Advantages.astro";
 
+import ServiceProcess from "../widgets/ServiceProcess.astro";
+import ServicePricing from "../widgets/ServicePricing.astro";
+import ServiceGuarantees from "../widgets/ServiceGuarantees.astro";
+import ServiceFAQHome from "../widgets/ServiceFAQHome.astro";
+import ServiceHomeCTA from "../widgets/ServiceHomeCTA.astro";
+
 const page = await getEntry("pages", "index");
 if (!page) throw new Error("Home page not found");
 
@@ -79,6 +85,15 @@ const { title, description, image, advantages, seo } = page.data;
 		</div>
 		<a href="/services" class="button w-button">Все услуги</a>
 	</Section>
+	<Section>
+		<ServiceProcess />
+	</Section>
+	<Section>
+		<ServicePricing />
+	</Section>
+	<Section>
+		<ServiceGuarantees />
+	</Section>
 	<div id="about-section"></div>
 	<Section>
 		<SectionHeader
@@ -98,6 +113,12 @@ const { title, description, image, advantages, seo } = page.data;
 		<BrendList />
 	</Section>
 	<Section>
+		<ServiceHomeCTA />
+	</Section>
+	<Section>
 		<Testimonials />
+	</Section>
+	<Section>
+		<ServiceFAQHome />
 	</Section>
 </BaseLayout>

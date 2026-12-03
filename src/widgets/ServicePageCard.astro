@@ -9,6 +9,7 @@ import ServiceReviews from "./ServiceReviews.astro";
 import ServiceSteps from "./ServiceSteps.astro";
 import ServiceFAQ from "./ServiceFAQ.astro";
 import ServiceFinal from "./ServiceFinal.astro";
+import ServiceProcess from "./ServiceProcess.astro";
 
 interface Props {
   item: IServiceItem;
@@ -27,12 +28,6 @@ const trustItems = [
   { label: "Скидка для пенсионеров", text: "При предъявлении пенсионного удостоверения предоставляем скидку на ремонт", icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>' },
 ];
 
-const steps = [
-  { num: "01", title: "Оставьте заявку", text: "Заполните форму или позвоните — мы уточним детали неисправности" },
-  { num: "02", title: "Диагностика", text: "Мастер приезжает в удобное время и бесплатно определяет причину поломки" },
-  { num: "03", title: "Ремонт", text: "Чиним технику на месте или забираем в сервисный центр с вашего согласия" },
-  { num: "04", title: "Гарантия", text: "Вы получаете технику назад с гарантией на работы и запчасти" },
-];
 ---
 
 <img loading="lazy" src="/image/services/default_header.jpg" alt="схемы" class="tumbnail banner"/>
@@ -59,7 +54,7 @@ const steps = [
       </div>
 
       <div class="reveal reveal-5">
-        <ServiceSteps steps={steps} />
+        <ServiceProcess />
       </div>
 
       <div class="reveal reveal-6">
