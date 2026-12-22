@@ -4,6 +4,7 @@ import BaseLayout from "../../layouts/BaseLayout/index.astro";
 import SectionTop from "../../components/SectionTop/index.astro";
 import SectionHeader from "../../components/SectionHeader/index.astro"
 import ServiceList from "../../components/ServiceList/index.astro";
+import RevealAnimation from "../../components/RevealAnimation.astro";
 import type { IPageData } from "../../utils/types";
 
 export async function getStaticPaths() {
@@ -22,8 +23,13 @@ const { category } = Astro.props;
 ---
 
 <BaseLayout title={`${category.title} | Сервисный центр`}>
+  <RevealAnimation />
   <SectionTop>
-    <SectionHeader heading={category.title} paragraph={category.text} haveButton=true pathUrl="/services"/>
-    <ServiceList services={category.items} />
+    <div class="reveal">
+      <div class="section-header-wrap" style="margin-bottom: 40px;">
+        <SectionHeader heading={category.title} paragraph={category.text} haveButton=true pathUrl="/services"/>
+      </div>
+      <ServiceList services={category.items} animate />
+    </div>
   </SectionTop>
 </BaseLayout>

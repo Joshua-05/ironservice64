@@ -4,6 +4,7 @@ import BaseLayout from "../layouts/BaseLayout/index.astro";
 import SectionTop from "../components/SectionTop/index.astro";
 import SectionHeader from "../components/SectionHeader/index.astro"
 import ServiceList from "../components/ServiceList/index.astro";
+import RevealAnimation from "../components/RevealAnimation.astro";
 import type { IPageDataProps } from "../utils/types";
 
 
@@ -15,8 +16,13 @@ const {title, text, services, seo } = page.data as IPageDataProps;
 ---
 
 <BaseLayout title={seo.title} description={seo.description}>
+    <RevealAnimation />
     <SectionTop>
-        <SectionHeader heading={title} paragraph={text}/>
-        <ServiceList services={services} />
+        <div class="reveal">
+            <div class="section-header-wrap">
+                <SectionHeader heading={title} paragraph={text}/>
+            </div>
+            <ServiceList services={services} />
+        </div>
     </SectionTop>
 </BaseLayout>

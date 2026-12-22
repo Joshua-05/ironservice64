@@ -4,21 +4,23 @@ import ServiceCard from "../ServiceCard/index.astro";
 
 interface IServiceListProps {
 	services: IServiceItem[];
+	animate?: boolean;
 }
 
-const { services = [] } = Astro.props as IServiceListProps;
+const { services = [], animate = false } = Astro.props as IServiceListProps;
 ---
 
 <div role="list" class="grid properties w-dyn-items">
-	{
-		services.map((service) => (
-			<ServiceCard
-				title={service.title}
-				description={service.description}
-				price={service.price}
-				imageUrl={service.imageUrl}
-				propertyUrl={service.propertyUrl}
-			/>
-		))
-	}
+		{
+			services.map((service) => (
+				<ServiceCard
+					title={service.title}
+					description={service.description}
+					price={service.price}
+					imageUrl={service.imageUrl}
+					propertyUrl={service.propertyUrl}
+					animate={animate}
+				/>
+			))
+		}
 </div>

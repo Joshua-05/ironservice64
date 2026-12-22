@@ -2,6 +2,7 @@
 import { getEntry } from "astro:content";
 import BaseLayout from "../../../layouts/BaseLayout/index.astro";
 import ServicePageCard from "../../../widgets/ServicePageCard.astro";
+import RevealAnimation from "../../../components/RevealAnimation.astro";
 import type { IPageData, IServiceItem, IServiceCategory } from "../../../utils/types";
 
 
@@ -33,5 +34,6 @@ const { item, category } = Astro.props;
 ---
 
 <BaseLayout title={`${item.title} | Сервисный центр`} seo={item.seo} >
+    <RevealAnimation />
     <ServicePageCard item={item} category={category} />
 </BaseLayout>

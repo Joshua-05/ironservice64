@@ -2219,7 +2219,7 @@ textarea.w-select {
   --_size-guide---section-text--title-wrapper-gap: 15px;
   --font-size-tablet--heading-2\<deleted\|variable-88fa87a0-d0f4-d6e0-0216-ecdbbe31c139\>: 32px;
   --_size-guide---card--content-gap: 10px;
-  --_size-guide---global-width--container-max-width: 1320px;
+  --_size-guide---global-width--container-max-width: 2133px;
   --_size-guide---global-width--container-medium: 8px;
   --_size-guide---global-width--padding-global: 8px;
   --_color-guide---neutral--200: #ebebef;
@@ -2964,6 +2964,10 @@ blockquote {
   margin-bottom: 0;
   display: flex;
   position: relative;
+}
+
+.section-header-wrap {
+  margin-bottom: 40px;
 }
 
 .section-tittle.left {
@@ -3862,7 +3866,11 @@ blockquote {
 }
 
 .tumbnail.properties._2 {
+  width: 100%;
   height: 290px;
+  aspect-ratio: 800 / 450;
+  object-fit: cover;
+  display: block;
 }
 
 .tumbnail.preview {
