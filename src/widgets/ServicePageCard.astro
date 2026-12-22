@@ -30,64 +30,39 @@ const trustItems = [
 
 ---
 
-<img loading="lazy" src="/image/services/default_header.jpg" alt="схемы" class="tumbnail banner"/>
 <main id="service-page" class="section top service-page">
   <div class="padding-global">
     <div class="container-medium">
-      <div class="reveal reveal-1">
+      <div>
         <ServiceHero item={item} category={category} price={price} />
       </div>
 
-      <div class="reveal reveal-2">
+      <div>
         <ServiceTrust items={trustItems} />
       </div>
 
-      <div class="reveal reveal-3">
+      <div>
         <ServiceDescription text={item.text} />
       </div>
 
-      <div class="reveal reveal-4">
+      <div>
         <div class="service-combined">
           <ServiceBenefits />
           <ServiceReviews />
         </div>
       </div>
 
-      <div class="reveal reveal-5">
+      <div>
         <ServiceProcess />
       </div>
 
-      <div class="reveal reveal-6">
+      <div>
         <ServiceFAQ price={price} />
       </div>
 
-      <div class="reveal reveal-7">
+      <div>
         <ServiceFinal />
       </div>
     </div>
   </div>
-
 </main>
-
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const observerOptions = {
-      root: null,
-      rootMargin: "0px 0px -10% 0px",
-      threshold: 0.15,
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("active");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, observerOptions);
-
-    document.querySelectorAll(".reveal").forEach((el) => {
-      observer.observe(el);
-    });
-  });
-</script>
