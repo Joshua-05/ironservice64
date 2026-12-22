@@ -13,6 +13,13 @@ import Testimonials from "../components/Testimonials/index.astro";
 import Slider from "../widgets/Slider.astro";
 import Advantages from "../widgets/Advantages.astro";
 
+import ServiceProcess from "../widgets/ServiceProcess.astro";
+import ServicePricing from "../widgets/ServicePricing.astro";
+import ServiceGuarantees from "../widgets/ServiceGuarantees.astro";
+import ServiceFAQHome from "../widgets/ServiceFAQHome.astro";
+import ServiceHomeCTA from "../widgets/ServiceHomeCTA.astro";
+import RevealAnimation from "../components/RevealAnimation.astro";
+
 const page = await getEntry("pages", "index");
 if (!page) throw new Error("Home page not found");
 
@@ -34,70 +41,108 @@ const { title, description, image, advantages, seo } = page.data;
 			location: "Саратов",
 		}}
 	/>
+	<RevealAnimation />
 	<Section>
-		<Sales />
+		<div class="reveal">
+			<Sales />
+		</div>
 	</Section>
 	<Section>
-		<SectionHeader
-			badgeText="Наши услуги"
-			heading="Ремонт любого вида техники"
-			paragraph="Недорогой и оперативный ремонт техники любой сложности"
-		/>
-		<div class="collection-list-wrapper sections w-dyn-list">
-			<ServiceList
-				services={[
-					{
-						title: "Ремонт бытовой техники",
-						description:
-							"Полный спектр услуг по ремонту всех бытовых приборов -- от мелочей до сложной электроники",
-						imageUrl: "/hero/repair1.jpg",
-						propertyUrl: "/services/household",
-					},
-					{
-						title: "Ремонт компьютерной и цифровой техники",
-						description:
-							"Диагностика и восстановление ПК, ноутбуков и периферии — любой сложности и любого производителя.",
-						imageUrl: "/hero/repair2.jpg",
-						propertyUrl: "/services/computer",
-					},
-					{
-						title: "Ремонт климатической техники",
-						description:
-							"Профессиональный сервис для систем, создающих ваш комфорт — от кондиционеров до вентиляции.",
-						imageUrl: "/hero/repair3.jpg",
-						propertyUrl: "/services/climatic",
-					},
-					{
-						title: "Ремонт оргтехники",
-						description:
-							"Оперативный ремонт принтеров, МФУ и копиров — чтобы ваш офис работал без остановок.",
-						imageUrl: "/image/services/printer.jpg",
-						propertyUrl: "/services/office",
-					},
-				]}
+		<div class="reveal">
+			<SectionHeader
+				badgeText="Наши услуги"
+				heading="Ремонт любого вида техники"
+				paragraph="Недорогой и оперативный ремонт техники любой сложности"
 			/>
+		</div>
+		<div class="reveal">
+			<div class="collection-list-wrapper sections w-dyn-list">
+				<ServiceList
+					services={[
+						{
+							title: "Ремонт бытовой техники",
+							description:
+								"Полный спектр услуг по ремонту всех бытовых приборов -- от мелочей до сложной электроники",
+							imageUrl: "/hero/repair1.jpg",
+							propertyUrl: "/services/household",
+						},
+						{
+							title: "Ремонт компьютерной и цифровой техники",
+							description:
+								"Диагностика и восстановление ПК, ноутбуков и периферии — любой сложности и любого производителя.",
+							imageUrl: "/hero/repair2.jpg",
+							propertyUrl: "/services/computer",
+						},
+						{
+							title: "Ремонт климатической техники",
+							description:
+								"Профессиональный сервис для систем, создающих ваш комфорт — от кондиционеров до вентиляции.",
+							imageUrl: "/hero/repair3.jpg",
+							propertyUrl: "/services/climatic",
+						},
+						{
+							title: "Ремонт оргтехники",
+							description:
+								"Оперативный ремонт принтеров, МФУ и копиров — чтобы ваш офис работал без остановок.",
+							imageUrl: "/image/services/printer.jpg",
+							propertyUrl: "/services/office",
+						},
+					]}
+				/>
+			</div>
 		</div>
 		<a href="/services" class="button w-button">Все услуги</a>
 	</Section>
+	<Section>
+		<div class="reveal">
+			<ServicePricing />
+		</div>
+	</Section>
 	<div id="about-section"></div>
 	<Section>
-		<SectionHeader
-			heading="О КОМПАНИИ"
-			paragraph="Выезд на ремонт крупной бытовой техники ежедневно. Работаем по Саратову и Энгельсу."
-		/>
-		<div class="grid _2">
-			<Slider />
-			<Advantages />
+		<div class="reveal">
+			<SectionHeader
+				heading="О КОМПАНИИ"
+				paragraph="Выезд на ремонт крупной бытовой техники ежедневно. Работаем по Саратову и Энгельсу."
+			/>
+			<div class="grid _2">
+				<Slider />
+				<Advantages />
+			</div>
 		</div>
 	</Section>
 	<Section>
-		<SectionHeader
-			heading="БРЕНДЫ"
-			paragraph="Оригинальные запчасти под любой бренд"
-		/>
-		<BrendList />
+		<div class="reveal">
+			<ServiceGuarantees />
+		</div>
 	</Section>
 	<Section>
-		<Testimonials />
+		<div class="reveal">
+			<ServiceProcess />
+		</div>
+	</Section>
+	<Section>
+		<div class="reveal">
+			<SectionHeader
+				heading="БРЕНДЫ"
+				paragraph="Оригинальные запчасти под любой бренд"
+			/>
+			<BrendList />
+		</div>
+	</Section>
+	<Section>
+		<div class="reveal">
+			<ServiceHomeCTA />
+		</div>
+	</Section>
+	<Section>
+		<div class="reveal">
+			<Testimonials />
+		</div>
+	</Section>
+	<Section>
+		<div class="reveal">
+			<ServiceFAQHome />
+		</div>
 	</Section>
 </BaseLayout>

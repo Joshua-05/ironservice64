@@ -1,0 +1,145 @@
+---
+interface Props {}
+---
+
+<div class="service-final">
+  <div class="service-final-card">
+    <div class="service-final-text">
+      <h2 class="heading-style-h1 left service-final-h2">Нужен ремонт прямо сейчас?</h2>
+      <p class="paragraph-large left service-final-p">
+        Оставьте заявку — мастер свяжется с вами в течение 15 минут и согласует удобное время выезда.
+      </p>
+    </div>
+    <div class="service-final-actions">
+      <a href="/contact" class="button w-button service-final-btn">Оставить заявку</a>
+      <a href="tel:+78452709797" class="button w-button service-final-btn service-final-btn-secondary">Позвонить: +7 (8452) 70-97-97</a>
+    </div>
+    <div class="service-final-contacts">
+      <div class="service-contact-item">
+        <span class="service-contact-label">Адрес</span>
+        <span class="service-contact-value">г. Саратов, ул. Орджоникидзе д. 2Г</span>
+      </div>
+      <div class="service-contact-item">
+        <span class="service-contact-label">Режим работы</span>
+        <span class="service-contact-value">ежедневно 9:00 — 18:00</span>
+      </div>
+      <div class="service-contact-item">
+        <span class="service-contact-label">E-mail</span>
+        <span class="service-contact-value">ironservices@yandex.ru</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .service-final {
+    margin: 60px 0;
+  }
+
+  .service-final-card {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 40px;
+    align-items: center;
+    padding: 40px;
+    border-radius: 16px;
+    background: var(--_color-guide---global-style--base-card);
+    border: 1px solid var(--_color-guide---global-style--outline);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  }
+
+  .service-final-text {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .service-final-h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+    color: var(--_color-guide---global-style--content);
+  }
+
+  .service-final-p {
+    font-size: 16px;
+    color: var(--_color-guide---global-style--content);
+    opacity: 0.9;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .service-final-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .service-final-btn {
+    width: 100%;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 16px;
+    display: flex;
+    padding: 14px 24px;
+    border-radius: 99px;
+  }
+
+  .service-final-btn-secondary {
+    border-style: none;
+    border-color: var(--_color-guide---neutral--200);
+    background-color: var(--_color-guide---global-style--button-secondary);
+    color: var(--_color-guide---global-style--content);
+    padding: 14px 24px;
+    border-radius: 99px;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    display: inline-flex;
+    justify-content: center;
+    width: 100%;
+    transition: all 0.2s ease;
+  }
+
+  .service-final-btn-secondary:hover {
+    opacity: 0.9;
+  }
+
+  .service-final-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  .service-contact-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    font-size: 15px;
+  }
+
+  .service-contact-label {
+    color: var(--_color-guide---neutral--300);
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .service-contact-value {
+    color: var(--_color-guide---global-style--content);
+    font-weight: 500;
+  }
+
+  @media (max-width: 768px) {
+    .service-final-card {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding: 32px 24px;
+    }
+
+    .service-final-h2 {
+      font-size: 28px;
+    }
+  }
+</style>

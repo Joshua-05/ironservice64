@@ -6,10 +6,11 @@ const {
   price,
   imageUrl,
   propertyUrl,
-} = Astro.props as IServiceItem;
+  animate = false,
+} = Astro.props as IServiceItem & { animate?: boolean };
 ---
 
-<div role="listitem" class="item w-dyn-item">
+<div role="listitem" class={`item w-dyn-item${animate ? ' reveal' : ''}`}>
   <a data-w-id="d6bdcc75-a34d-8d32-0b2b-9c2af3c83756" href={propertyUrl} class="card-cms properties w-inline-block">
       <div class="tumbnail-wrapper">
           <div class="content-cms _2">
@@ -29,7 +30,7 @@ const {
                 </div>
               )}
           </div>
-          <img src={imageUrl} loading="lazy" alt={title} sizes="100vw" class="tumbnail properties _2"/>
+          <img src={imageUrl} width="800" height="450" loading="lazy" alt={title} sizes="100vw" class="tumbnail properties _2"/>
           <div style="display:none;-webkit-transform:translate3d(0, 0, 0) scale3d(0.8, 0.8, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(0.8, 0.8, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(0.8, 0.8, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(0.8, 0.8, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0) " class="icon-wrapper popup">
               <img width="45" height="45" alt="стрелка" src="/icons/right-up.png" loading="lazy" class="icon"/>
           </div>

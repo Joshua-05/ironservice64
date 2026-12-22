@@ -1,0 +1,53 @@
+---
+---
+
+<style is:global>
+  html.reveal-ready .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  html.reveal-ready .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html.reveal-ready .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    if (window.__revealObserverInit) return;
+    window.__revealObserverInit = true;
+
+    document.documentElement.classList.add("reveal-ready");
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+        }
+      });
+    }, { root: null, rootMargin: "0px 0px -10% 0px", threshold: 0.1 });
+
+    function observeAll() {
+      document.querySelectorAll(".reveal").forEach(function (el) {
+        observer.observe(el);
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", observeAll);
+    } else {
+      observeAll();
+    }
+  })();
+</script>

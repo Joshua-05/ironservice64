@@ -1,0 +1,193 @@
+---
+interface Props {}
+---
+
+<div class="service-pricing">
+  <div class="section-tittle center service-pricing-title-block">
+    <div class="text-content left service-pricing-text-block">
+      <h2 class="heading-style-h1 left service-pricing-h2">Цены на ремонт</h2>
+      <p class="paragraph-large left service-pricing-subtitle">Точную стоимость назовем после бесплатной диагностики. Цены указаны без учета выезда мастера по Саратову и Энгельсу</p>
+    </div>
+  </div>
+
+  <div class="service-pricing-blocks">
+    <div class="service-pricing-table-wrap">
+      <div class="service-price-table">
+        <div class="service-price-table-body">
+          <div class="service-price-row">
+            <a class="service-price-item-name" href="/services/household">Ремонт бытовой техники</a>
+            <div class="service-price-item-price">от 1 000 ₽</div>
+          </div>
+          <div class="service-price-row">
+            <a class="service-price-item-name" href="/services/climatic">Ремонт климатической техники</a>
+            <div class="service-price-item-price">от 1 000 ₽</div>
+          </div>
+          <div class="service-price-row">
+            <a class="service-price-item-name" href="/services/computer">Ремонт компьютерной и цифровой техники</a>
+            <div class="service-price-item-price">от 1 000 ₽</div>
+          </div>
+          <div class="service-price-row">
+            <a class="service-price-item-name" href="/services/office">Ремонт оргтехники</a>
+            <div class="service-price-item-price">от 350 ₽</div>
+          </div>
+          <div class="service-price-row">
+            <a class="service-price-item-name" href="/services/security">Ремонт охранных систем</a>
+            <div class="service-price-item-price">от 1 000 ₽</div>
+          </div>
+          <div class="service-price-row">
+            <a class="service-price-item-name" href="/services/tool">Ремонт инструментов</a>
+            <div class="service-price-item-price">от 1 500 ₽</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-pricing-table-wrap">
+      <div class="service-price-table">
+        <div class="service-price-table-body">
+          <div class="service-price-row">
+            <a class="service-price-item-name" href="/services/mounting">Установка и монтаж</a>
+            <div class="service-price-item-price">от 2 000 ₽</div>
+          </div>
+          <div class="service-price-row">
+            <a class="service-price-item-name" href="/services/sport-music">Спорт, отдых и музыка</a>
+            <div class="service-price-item-price">от 1 000 ₽</div>
+          </div>
+          <div class="service-price-row">
+            <a class="service-price-item-name" href="/services/beauty-medicine">Красота и медицина</a>
+            <div class="service-price-item-price">от 1 000 ₽</div>
+          </div>
+          <div class="service-price-row">
+            <a class="service-price-item-name" href="/services/restaurant-cafe">Рестораны, кафе, бары</a>
+            <div class="service-price-item-price">от 1 000 ₽</div>
+          </div>
+          <div class="service-price-row">
+            <a class="service-price-item-name" href="/services/laundry">Ремонт прачечного оборудования</a>
+            <div class="service-price-item-price">от 2 500 ₽</div>
+          </div>
+          <div class="service-price-row">
+            <a class="service-price-item-name" href="/services/prom">Ремонт профессионального оборудования</a>
+            <div class="service-price-item-price">от 1 000 ₽</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="service-pricing-cta">
+    <a href="/services" class="button w-button service-pricing-btn">К услугам</a>
+  </div>
+</div>
+
+<style>
+  .service-pricing {
+    margin: 20px 0;
+  }
+
+  .service-pricing-title-block {
+    margin-bottom: 40px;
+  }
+
+  .service-pricing-h2 {
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .service-pricing-subtitle {
+    text-align: center;
+    margin-bottom: 32px;
+    opacity: 0.85;
+  }
+
+  .service-pricing-blocks {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    max-width: 1000px;
+    margin: 0 auto 40px auto;
+  }
+
+  .service-pricing-table-wrap {
+    flex: 1;
+    max-width: 500px;
+  }
+
+  .service-price-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .service-price-table-body {
+    display: contents;
+  }
+
+  .service-price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    font-size: 15px;
+  }
+
+  .service-price-row:last-child {
+    border-bottom: none;
+  }
+
+  .service-price-item-name {
+    color: var(--_color-guide---global-style--content);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 0;
+    min-width: 0;
+    max-width: 65%;
+  }
+
+  .service-price-item-name:hover {
+    color: var(--_color-guide---global-style--button);
+    text-decoration: underline;
+  }
+
+  .service-price-item-price {
+    color: var(--_color-guide---global-style--button);
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-width: 80px;
+  }
+
+  .service-pricing-cta {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .service-pricing-btn {
+    width: auto;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 16px;
+    display: inline-flex;
+    padding: 14px 32px;
+    border-radius: 99px;
+  }
+
+  @media (max-width: 768px) {
+    .service-pricing-blocks {
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .service-pricing-table-wrap {
+      max-width: 100%;
+    }
+
+    .service-pricing-btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>

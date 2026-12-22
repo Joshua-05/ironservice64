@@ -1,0 +1,312 @@
+---
+interface Props {}
+---
+
+<section class="service-process" aria-label="Этапы ремонта">
+  <div class="section-tittle center service-process-title-block">
+    <div class="text-content left service-process-text-block">
+      <h2 class="heading-style-h1 left service-process-h2">Как мы работаем</h2>
+      <p class="paragraph-large left service-process-subtitle">
+        Пять простых шагов от заявки до гарантии
+      </p>
+    </div>
+  </div>
+
+  <div class="service-timeline" role="region" aria-label="Хронология этапов ремонта">
+    <div class="service-timeline-line"></div>
+
+    <div class="service-timeline-item" data-step="1" style="--i: 0">
+      <button class="service-timeline-marker" type="button" aria-pressed="false" aria-label="Этап 1: Оставьте заявку. Заполните форму или позвоните, мы уточним детали неисправности.">
+        <span class="service-marker-number">01</span>
+      </button>
+      <div class="service-timeline-content">
+        <h3 class="service-step-title">Оставьте заявку</h3>
+        <p class="service-step-text">Заполните форму или позвоните — мы уточним детали неисправности.</p>
+      </div>
+    </div>
+
+    <div class="service-timeline-item" data-step="2" style="--i: 1">
+      <button class="service-timeline-marker" type="button" aria-pressed="false" aria-label="Этап 2: Звонит мастер. Мы перезвоним в течение 15 минут и согласуем время выезда.">
+        <span class="service-marker-number">02</span>
+      </button>
+      <div class="service-timeline-content">
+        <h3 class="service-step-title">Звонит мастер</h3>
+        <p class="service-step-text">Мы свяжемся с вами в течение 15 минут и согласуем удобное время выезда.</p>
+      </div>
+    </div>
+
+    <div class="service-timeline-item" data-step="3" style="--i: 2">
+      <button class="service-timeline-marker" type="button" aria-pressed="false" aria-label="Этап 3: Диагностика. Мастер приезжает и бесплатно определяет причину поломки.">
+        <span class="service-marker-number">03</span>
+      </button>
+      <div class="service-timeline-content">
+        <h3 class="service-step-title">Диагностика</h3>
+        <p class="service-step-text">Бесплатно определяет причину поломки при согласии на ремонт.</p>
+      </div>
+    </div>
+
+    <div class="service-timeline-item" data-step="4" style="--i: 3">
+      <button class="service-timeline-marker" type="button" aria-pressed="false" aria-label="Этап 4: Ремонт. Чиним технику на месте или забираем в сервисный центр с вашего согласия.">
+        <span class="service-marker-number">04</span>
+      </button>
+      <div class="service-timeline-content">
+        <h3 class="service-step-title">Ремонт</h3>
+        <p class="service-step-text">Чиним технику на месте или забираем в сервисный центр с вашего согласия.</p>
+      </div>
+    </div>
+
+    <div class="service-timeline-item" data-step="5" style="--i: 4">
+      <button class="service-timeline-marker" type="button" aria-pressed="false" aria-label="Этап 5: Гарантия. Вы получаете технику назад с гарантией на работы и запчасти.">
+        <span class="service-marker-number">05</span>
+      </button>
+      <div class="service-timeline-content">
+        <h3 class="service-step-title">Гарантия</h3>
+        <p class="service-step-text">Вы получаете технику назад с гарантией на работы и запчасти.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .service-process {
+    margin: 60px 0;
+  }
+
+  .service-process-title-block {
+    margin-bottom: 48px;
+  }
+
+  .service-process-h2 {
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .service-process-subtitle {
+    text-align: center;
+    margin-bottom: 40px;
+    opacity: 0.85;
+  }
+
+  /* Timeline container */
+  .service-timeline {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    z-index: 1;
+    gap: 40px;
+  }
+
+  /* Horizontal line (desktop) */
+  .service-timeline-line {
+    position: absolute;
+    left: 40px;
+    right: 40px;
+    top: 24%;
+    height: 2px;
+    background: #000;
+    transform: translateY(-50%);
+    z-index: 0;
+    width: calc(100% - 80px);
+  }
+
+  /* Items */
+  .service-timeline-item {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 180px;
+    flex: 1;
+  }
+
+  /* Marker button */
+  .service-timeline-marker {
+    position: relative;
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--_color-guide---global-style--button, #222);
+    color: #fff;
+    border: 3px solid var(--_color-guide---neutral--white, #fff);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    outline: none;
+  }
+
+  .service-timeline-marker:focus-visible {
+    outline: 3px solid var(--_color-guide---global-style--button, #222);
+    outline-offset: 2px;
+  }
+
+  .service-timeline-marker:hover {
+    transform: scale(1.15);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  }
+
+  .service-timeline-marker[aria-pressed="true"] {
+    background: var(--_color-guide---global-style--content, #000);
+    border-color: var(--_color-guide---global-style--button, #222);
+    box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .service-marker-number {
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1;
+  }
+
+  /* Content bubble — без opacity, чтобы не конфликтовать с анимацией */
+  .service-timeline-content {
+    margin-top: 16px;
+    width: 100%;
+    max-width: 200px;
+    text-align: center;
+    transition: transform 0.4s ease;
+  }
+
+  .service-timeline-item:hover .service-timeline-content,
+  .service-timeline-item:focus-within .service-timeline-content {
+    transform: translateY(-2px);
+  }
+
+  .service-step-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 6px 0;
+    color: var(--_color-guide---global-style--content, #000);
+  }
+
+  .service-step-text {
+    font-size: 13px;
+    color: var(--_color-guide---global-style--content, #333);
+    opacity: 0.85;
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  /* Animations */
+  @keyframes lineDraw {
+    from { width: 0; opacity: 0; }
+    to { width: calc(100% - 80px); opacity: 1; }
+  }
+
+  @keyframes itemAppear {
+    from { opacity: 0; transform: scale(0.8) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  /* Desktop-only animation trigger - starts when block is visible */
+  @media (min-width: 941px) {
+    .service-process.is-visible .service-timeline-line {
+      width: 0;
+      opacity: 0;
+      animation: lineDraw 2.4s ease forwards;
+    }
+
+    .service-process.is-visible .service-timeline-item {
+      opacity: 0;
+      animation: itemAppear 0.4s ease forwards;
+      animation-delay: calc(var(--i) * 0.4s);
+    }
+  }
+
+@media (max-width: 940px) {
+    .service-timeline {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 28px;
+      padding: 32px 16px;
+    }
+
+    .service-timeline-line {
+      display: none;
+    }
+
+    .service-timeline-item {
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      flex: none;
+      width: 100%;
+      gap: 16px;
+      text-align: left;
+    }
+
+    .service-timeline-marker {
+      flex-shrink: 0;
+    }
+
+    .service-timeline-content {
+      max-width: none;
+      margin-top: 0;
+      text-align: left;
+    }
+
+    .service-step-title,
+    .service-step-text {
+      text-align: left;
+    }
+  }
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const markers = document.querySelectorAll<HTMLElement>(".service-timeline-marker");
+
+    markers.forEach((marker) => {
+      marker.addEventListener("keydown", (event: KeyboardEvent) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          toggleMarker(marker);
+        }
+      });
+
+      marker.addEventListener("click", () => {
+        toggleMarker(marker);
+      });
+    });
+
+    function toggleMarker(activeMarker: HTMLElement) {
+      markers.forEach((m) => {
+        m.setAttribute("aria-pressed", "false");
+        m.classList.remove("active");
+      });
+      activeMarker.setAttribute("aria-pressed", "true");
+      activeMarker.classList.add("active");
+    }
+
+    // Run animation only when the block enters the viewport
+    const section = document.querySelector<HTMLElement>(".service-process");
+    const items = document.querySelectorAll<HTMLElement>(".service-timeline-item");
+
+    items.forEach((item, i) => {
+      item.style.setProperty("--i", String(i));
+    });
+
+    if (section) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              section.classList.add("is-visible");
+              observer.unobserve(section);
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+      observer.observe(section);
+    }
+  });
+</script>

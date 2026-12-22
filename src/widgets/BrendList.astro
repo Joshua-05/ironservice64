@@ -1,81 +1,113 @@
 ---
 const brands = [
-  { name: "Бренды", logo: "/hero/brands.jpg" }
+  "Electrolux.png",
+  "ARDO.png",
+  "DAEWOO.png",
+  "AEG.png",
+  "Brandt.png",
+  "BOSCH_symbol.png",
+  "BOSCH.png",
+  "ATLANT.png",
+  "ASKO.png",
+  "ARISTON.png",
+  "INDESIT.png",
+  "Hansa.png",
+  "LG.png",
+  "gorenje.png",
+  "Kaiser.png",
+  "EVRIKA.png",
+  "Miele.png",
+  "SAMSUNG.png",
+  "SIEMENS.png",
+  "VYATKA.png",
+  "ZANUSSI.png",
+  "Whirlpool.png",
 ];
+
+const brandName = (file: string) => file.replace(/\.[^/.]+$/, "").replace(/[_-]/g, " ");
 ---
 
-<div class="brands-grid">
-  {brands.map((brand) => (
-    <div class="brand-card">
-      <img 
-        src={brand.logo} 
-        alt={brand.name}
+<section class="brand-carousel" aria-label="Логотипы брендов">
+  <div class="brand-track">
+    {brands.map((logo) => (
+      <img
+        src={`/image/brands-logo/${logo}`}
+        alt={brandName(logo)}
         class="brand-logo"
         loading="lazy"
+        decoding="async"
       />
-    </div>
-  ))}
-</div>
+    ))}
+    {brands.map((logo) => (
+      <img
+        src={`/image/brands-logo/${logo}`}
+        alt={brandName(logo)}
+        class="brand-logo"
+        loading="lazy"
+        decoding="async"
+      />
+    ))}
+  </div>
+</section>
 
 <style>
-  .brands-grid {
-    display: grid;
-    grid-template-columns: repeat(1, 1fr);
-    gap: 24px;
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 40px 0;
+  .brand-carousel {
+    max-width: 1400px;
+    overflow: hidden;
+    padding: 56px 0;
+    background-color: var(--_color-guide---background\<deleted\|variable-2a9b44e6-925f-ac9b-a3ee-e81f291c4db5\>);
   }
 
-  .brand-card {
-    background-color: #f8f9fa;
-    border-radius: 12px;
+  .brand-track {
     display: flex;
+    gap: 56px;
     align-items: center;
-    justify-content: center;
-    padding: 24px;
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    aspect-ratio: 1 / 0.8;
-  }
-
-  .brand-card:hover {
-    background-color: #ffffff;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
-    transform: translateY(-6px) scale(1.02);
+    width: max-content;
+    animation: scroll 32s linear infinite;
   }
 
   .brand-logo {
-    width: 100%;
-    height: 100%;
+    height: 130px;
+    width: auto;
     object-fit: contain;
-    filter: saturate(0.7) brightness(0.95);
-    opacity: 0.8;
-    transition: all 0.4s ease;
+    filter: grayscale(0.35) opacity(0.8);
+    transition: filter 0.3s ease, opacity 0.3s ease;
   }
 
-  .brand-card:hover .brand-logo {
-    filter: saturate(1.1) brightness(1.05) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.08));
-    opacity: 1;
-    transform: scale(1.06);
+  .brand-logo:hover {
+    filter: grayscale(0) opacity(1);
+  }
+
+  .brand-carousel:hover .brand-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
   }
 
   @media (max-width: 768px) {
-    .brands-grid {
-      grid-template-columns: repeat(1, 1fr);
-      gap: 16px;
-      max-width: 600px;
+    .brand-carousel {
+      padding: 40px 0;
+    }
+    .brand-track {
+      gap: 40px;
+    }
+    .brand-logo {
+      height: 100px;
     }
   }
 
   @media (max-width: 480px) {
-    .brands-grid {
-      grid-template-columns: 1fr;
-      gap: 12px;
-      max-width: 300px;
+    .brand-carousel {
+      padding: 32px 0;
     }
-    
-    .brand-card {
-      padding: 20px;
+    .brand-track {
+      gap: 32px;
+    }
+    .brand-logo {
+      height: 90px;
     }
   }
 </style>

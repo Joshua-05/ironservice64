@@ -6,6 +6,7 @@ import Section from "../components/Section/index.astro";
 import Map from "../widgets/Map.astro"
 import SectionHeader from "../components/SectionHeader/index.astro"
 import ContactList from "../widgets/ContactList.astro"
+import RevealAnimation from "../components/RevealAnimation.astro"
 
 const page = await getEntry("pages", "contact");
 if (!page) throw new Error("Home page not found");
@@ -14,16 +15,23 @@ const { title, description, image, advantages, seo } = page.data;
 ---
 
 <BaseLayout title={seo.title} description={seo.description}>
-        <main class="section top">
+    <RevealAnimation />
+    <main class="section top">
+        <div class="reveal">
             <div class="padding-global">
                 <FormApplication />
             </div>
-        </main>
-        <Section>
+        </div>
+    </main>
+    <Section>
+        <div class="reveal">
             <SectionHeader heading="Мы на карте" paragraph="Легко найти — удобно сдать технику"/>
             <Map />
-        </Section>
-        <Section>
+        </div>
+    </Section>
+    <Section>
+        <div class="reveal">
             <ContactList />
-        </Section>
+        </div>
+    </Section>
 </BaseLayout>
