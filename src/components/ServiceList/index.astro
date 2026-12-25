@@ -13,14 +13,13 @@ const { services = [], animate = false } = Astro.props as IServiceListProps;
 <div role="list" class="grid properties w-dyn-items">
 		{
 			services.map((service) => (
-				<ServiceCard
-					title={service.title}
-					description={service.description}
-					price={service.price}
-					imageUrl={service.imageUrl}
-					propertyUrl={service.propertyUrl}
-					animate={animate}
-				/>
+			<ServiceCard
+				title={service.title}
+				price={service.price}
+				imageUrl={service.imageUrl}
+				propertyUrl={service.propertyUrl}
+				animate={animate}
+			/>
 			))
 		}
 </div>
